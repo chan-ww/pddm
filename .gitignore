@@ -1,0 +1,7 @@
+# Datasets and temporary locks
+*.tsv
+.~lock.*.tsv#
+
+# Optional GloVe download
+/data/word_embedding/glove.840B.300d.txt
+/data/word_embedding/glove.840B.300d.txt.*
