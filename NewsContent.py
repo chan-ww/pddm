@@ -62,7 +62,11 @@ class NewsContent:
         self.load_ctr()
         self.load_publish_time()
 
-        with open("/home/xfast/CWW/embeddings0513.pkl", 'rb') as file:
+        project_dir = os.path.dirname(os.path.abspath(__file__))
+        embedding_path = os.path.join(project_dir, 'data', 'word_embedding', 'embedding.pkl')
+        if not os.path.isfile(embedding_path):
+            embedding_path = '/home/xfast/CWW/embeddings0513.pkl'
+        with open(embedding_path, 'rb') as file:
             self.llm = pickle.load(file)
 
         if os.path.exists(os.path.join(self.config['popularity_path'], 'entity_popularity.npy')):
